@@ -19,16 +19,7 @@ def connection_test(db: Session = Depends(get_db)):
     except HTTPException as e:
         raise HTTPException(status_code= 404, detail=f"lỗi kết nối {str(e)}")
 
-@app.get("/products", tags=["products"], status_code= status.HTTP_200_OK)
-def find_product_by_category(n_cate: str,db: Session = Depends(get_db)):
-    db_get = store_service.get_product_by_category(db, n_cate)
 
-    return{
-            "statusCode": 200,
-            "error": None,
-            "message": "Đã tìm thấy danh mục",
-            "data": db_get
-        }
 
 @app.get("/products", tags=["products"], status_code= status.HTTP_200_OK)
 def get_products(db: Session = Depends(get_db)):
@@ -82,6 +73,17 @@ def delete_product(pro_id: int,db: Session = Depends(get_db)):
             "statusCode": 200,
             "error": None,
             "message": "Xóa thành công",
+            "data": db_get
+        }
+
+@app.get("/products", tags=["products"], status_code= status.HTTP_200_OK)
+def find_product_by_category(n_cate: str,db: Session = Depends(get_db)):
+    db_get = store_service.get_product_by_category(db, n_cate)
+
+    return{
+            "statusCode": 200,
+            "error": None,
+            "message": "Đã tìm thấy danh mục",
             "data": db_get
         }
 
